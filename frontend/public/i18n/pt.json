@@ -1,0 +1,9 @@
+{
+  "MENU_BAR": {
+    "START": "Início",
+    "TRANSACTIONS": "Transações",
+    "CATEGORIES": "Categorias",
+    "REPORTS": "Relatórios",
+    "SETTINGS": "Configurações"
+  }
+}

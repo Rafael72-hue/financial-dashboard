@@ -1,0 +1,14 @@
+<div class="group fixed bottom-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2">
+  <div class="absolute -inset-[2px] rounded-full bg-linear-to-br from-purple-500 to-blue-500 opacity-75 blur-[4px] transition duration-300 group-hover:opacity-100 group-hover:blur-lg"></div>
+  <div class="relative rounded-full bg-linear-to-br from-purple-500 to-blue-500 p-0.5">
+    <nav class="flex w-full rounded-full bg-white p-4 dark:bg-gray-900 text-gray-800 dark:text-white">
+      <ul class="flex w-full justify-around">
+        <li class="group/item flex cursor-pointer flex-col items-center"><app-icon iconClass="w-8 h-8 text-gray-800 dark:text-white transition-transform duration-200 group-hover/item:scale-150" name="home"/><a>{{ 'MENU_BAR.START' | translate }}</a></li>
+        <li class="group/item flex cursor-pointer flex-col items-center"><app-icon iconClass="w-8 h-8 text-gray-800 dark:text-white transition-transform duration-200 group-hover/item:scale-150" name="transactions"/><a>{{ 'MENU_BAR.TRANSACTIONS' | translate }}</a></li>
+        <li class="group/item flex cursor-pointer flex-col items-center"><app-icon iconClass="w-8 h-8 text-gray-800 dark:text-white transition-transform duration-200 group-hover/item:scale-150" name="categories"/><a>{{ 'MENU_BAR.CATEGORIES' | translate }}</a></li>
+        <li class="group/item flex cursor-pointer flex-col items-center"><app-icon iconClass="w-8 h-8 text-gray-800 dark:text-white transition-transform duration-200 group-hover/item:scale-150" name="reports"/><a>{{ 'MENU_BAR.REPORTS' | translate }}</a></li>
+        <li class="group/item flex cursor-pointer flex-col items-center"><app-icon iconClass="w-8 h-8 text-gray-800 dark:text-white transition-transform duration-200 group-hover/item:scale-150" name="settings"/><a>{{ 'MENU_BAR.SETTINGS' | translate }}</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
