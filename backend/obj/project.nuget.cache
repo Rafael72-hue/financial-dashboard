@@ -1,11 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "FI0sa3Pz4yw=",
+  "dgSpecHash": "zQVpbUff9cU=",
   "success": true,
-  "projectFilePath": "/workspaces/financial-dashboard/backend/MinhaApi.csproj",
+  "projectFilePath": "C:\\Users\\rafael.eliu.v.silva\\Documents\\Projetos_Pessoais\\financial-dashboard\\backend\\MinhaApi.csproj",
   "expectedPackageFiles": [
-    "/home/codespace/.nuget/packages/microsoft.aspnetcore.openapi/10.0.14/microsoft.aspnetcore.openapi.10.0.14.nupkg.sha512",
-    "/home/codespace/.nuget/packages/microsoft.openapi/2.12.2/microsoft.openapi.2.12.2.nupkg.sha512"
+    "C:\\Users\\rafael.eliu.v.silva\\.nuget\\packages\\microsoft.aspnetcore.openapi\\11.0.1\\microsoft.aspnetcore.openapi.11.0.1.nupkg.sha512"
   ],
   "logs": []
 }
