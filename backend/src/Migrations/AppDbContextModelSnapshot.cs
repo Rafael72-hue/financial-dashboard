@@ -147,6 +147,22 @@ namespace MinhaApi.Migrations
                         });
                 });
 
+            modelBuilder.Entity("backend.Models.RevokedToken", b =>
+                {
+                    b.Property<string>("Jti")
+                        .HasMaxLength(36)
+                        .HasColumnType("character varying(36)");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Jti");
+
+                    b.HasIndex("ExpiresAt");
+
+                    b.ToTable("RevokedTokens");
+                });
+
             modelBuilder.Entity("backend.Models.Transaction", b =>
                 {
                     b.Property<Guid>("Id")
@@ -269,6 +285,10 @@ namespace MinhaApi.Migrations
                         .IsRequired()
                         .HasMaxLength(320)
                         .HasColumnType("character varying(320)");
+
+                    b.Property<string>("HashedPassword")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("Name")
                         .IsRequired()

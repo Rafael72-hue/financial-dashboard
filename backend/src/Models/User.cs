@@ -14,7 +14,7 @@ namespace backend.Models
         [EmailAddress(ErrorMessage = "Invalid email format.")]
         public string Email {get;set;} = string.Empty;
         public DateTimeOffset CreatedAt {get;set;}
-        public string HashedPassword {get;set;}
+        public required string HashedPassword {get;set;}
         public bool Active {get;set;}
     }
 }

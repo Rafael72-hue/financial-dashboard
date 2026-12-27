@@ -1,4 +1,5 @@
 using backend.Contracts.Auth;
+using backend.Models;
 
 namespace backend.Interfaces;
 
@@ -8,4 +9,10 @@ public interface IAuthService
         CreateUserRequest request,
         CancellationToken cancellationToken
     );
+
+    Task<User> LoginAsync(
+        LoginRequest request,
+        CancellationToken cancellationToken
+    );
+
 }

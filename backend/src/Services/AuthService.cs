@@ -3,6 +3,7 @@ using backend.Data;
 using backend.Interfaces;
 using backend.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace backend.Services;
 
@@ -17,6 +18,8 @@ public sealed class AuthService(AppDbContext db, IPasswordHasher<User> passwordH
             throw new Exception("missing information!");
         }
 
+        // Create user
+
         var user = new User
         {
             Id = Guid.NewGuid(),
@@ -26,7 +29,7 @@ public sealed class AuthService(AppDbContext db, IPasswordHasher<User> passwordH
             Active = true,
             HashedPassword = passwordHasher.HashPassword(new User(), request.Password)
         };
-
+        
         db.Users.Add(user);
 
         await db.SaveChangesAsync(cancellationToken);
@@ -39,4 +42,42 @@ public sealed class AuthService(AppDbContext db, IPasswordHasher<User> passwordH
             user.Active
         );
     }
+    
+    public async Task<User> LoginAsync(LoginRequest request, CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(request.Name) &&
+            string.IsNullOrWhiteSpace(request.Email))
+        {
+            throw new Exception("Name or Email can't be null!");
+        }
+
+        if (string.IsNullOrWhiteSpace(request.Password))
+        {
+            throw new Exception("Password can't be null");
+        }
+        var user = await db.Users.FirstOrDefaultAsync(u => 
+            (!string.IsNullOrWhiteSpace(request.Email) && u.Email == request.Email) ||
+            (!string.IsNullOrWhiteSpace(request.Name) && u.Name == request.Name),
+            cancellationToken
+        );
+
+        if (user is null)
+        {
+            throw new Exception("User not found!");
+        }
+
+        var passwordResult = passwordHasher.VerifyHashedPassword(
+            user,
+            user.HashedPassword,
+            request.Password
+        );
+
+        if (passwordResult == PasswordVerificationResult.Failed)
+        {
+            throw new Exception("Wrong password!");
+        }
+        
+        return user;
+    }
+
 }

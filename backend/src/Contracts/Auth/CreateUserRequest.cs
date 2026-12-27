@@ -1,8 +1,7 @@
-namespace backend.Contracts.Auth
-{
-    public sealed record CreateUserRequest(
-        string Name,
-        string Email,
-        string Password
-    );
-}
+namespace backend.Contracts.Auth;
+
+public sealed record CreateUserRequest(
+    string Name,
+    string Email,
+    string Password
+);
