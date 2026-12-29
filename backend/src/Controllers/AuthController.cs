@@ -5,6 +5,7 @@ using backend.Contracts.Auth;
 using backend.Services;
 using System.IdentityModel.Tokens.Jwt;
 using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
 namespace backend.Controllers
 {
@@ -55,6 +56,31 @@ namespace backend.Controllers
             await tokenService.RevokeTokenAsync(revokedToken, cancellationToken);
 
             return Ok(new LogoutResponse("Logout realizado com sucesso."));
+        }
+
+        [Authorize]
+        [HttpGet("me")]
+        [ProducesResponseType(typeof(UserResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<UserResponse>> UserInfo(CancellationToken cancellationToken)
+        {
+            var userIdClaim = User.FindFirstValue(JwtRegisteredClaimNames.Sub);
+
+            if (!Guid.TryParse(userIdClaim, out var userId))
+                return Unauthorized();
+            
+            var user = await authService.GetUserById(userId, cancellationToken);
+
+            if (user is null)
+                return NotFound();
+
+            return Ok(new UserResponse(
+                user.Id,
+                user.Name,
+                user.Email,
+                user.CreatedAt,
+                user.Active));
         }
     }
 

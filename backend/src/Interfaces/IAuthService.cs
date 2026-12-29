@@ -15,4 +15,9 @@ public interface IAuthService
         CancellationToken cancellationToken
     );
 
+    Task<User?> GetUserById(
+        Guid userId,
+        CancellationToken cancellationToken
+    );
+
 }

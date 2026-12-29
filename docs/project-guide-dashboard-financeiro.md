@@ -520,13 +520,13 @@ A ordem abaixo foi pensada para reduzir retrabalho. Não avançar só porque o c
 **Objetivo:** saber exatamente o que será construído na primeira versão.
 
 Tarefas:
-- [ ] Criar repositório Git.
-- [ ] Criar este diretório `docs/`.
+- [X] Criar repositório Git.
+- [X] Criar este diretório `docs/`.
 - [ ] Escrever o objetivo do produto em poucas linhas.
 - [ ] Definir o que entra e o que não entra no MVP.
 - [ ] Definir regras de receitas, despesas, transferências e cartões.
 - [ ] Definir moeda inicial (sugestão: BRL).
-- [ ] Desenhar as telas principais em papel, Figma ou ferramenta semelhante.
+- [X] Desenhar as telas principais em papel, Figma ou ferramenta semelhante.
 - [ ] Criar um quadro de tarefas: Backlog → To Do → Doing → Tests → Done.
 
 **Concluída quando:** o MVP e as regras financeiras estiverem documentados, sem dúvidas sobre o significado de saldo, despesa e transferência.
@@ -536,16 +536,16 @@ Tarefas:
 **Objetivo:** conseguir executar todos os componentes localmente.
 
 Tarefas:
-- [ ] Instalar SDK do .NET escolhido.
-- [ ] Instalar Node.js em versão LTS compatível com Angular.
-- [ ] Instalar Angular CLI.
-- [ ] Instalar PostgreSQL localmente ou usar Docker.
-- [ ] Instalar Docker e Docker Compose (se escolhidos).
-- [ ] Configurar editor/IDE.
-- [ ] Criar `.gitignore`.
-- [ ] Criar `docker-compose.yml` para PostgreSQL.
-- [ ] Criar um banco de desenvolvimento.
-- [ ] Testar conexão com o banco.
+- [X] Instalar SDK do .NET escolhido.
+- [X] Instalar Node.js em versão LTS compatível com Angular.
+- [X] Instalar Angular CLI.
+- [X] Instalar PostgreSQL localmente ou usar Docker.
+- [X] Instalar Docker e Docker Compose (se escolhidos).
+- [X] Configurar editor/IDE.
+- [X] Criar `.gitignore`.
+- [X] Criar `docker-compose.yml` para PostgreSQL.
+- [X] Criar um banco de desenvolvimento.
+- [X] Testar conexão com o banco.
 
 **Concluída quando:** banco sobe com um comando e os ambientes front-end e back-end executam sem erro.
 
@@ -554,16 +554,16 @@ Tarefas:
 **Objetivo:** preparar a API antes de implementar funcionalidades.
 
 Tarefas:
-- [ ] Criar solução .NET.
-- [ ] Criar projeto ASP.NET Core Web API.
+- [X] Criar solução .NET.
+- [X] Criar projeto ASP.NET Core Web API.
 - [ ] Criar projetos Domain, Application e Infrastructure se a separação for adotada.
-- [ ] Configurar referências entre projetos.
-- [ ] Configurar EF Core e provider Npgsql.
-- [ ] Configurar connection string por variável de ambiente ou secrets locais.
-- [ ] Configurar OpenAPI.
+- [X] Configurar referências entre projetos.
+- [X] Configurar EF Core e provider Npgsql.
+- [X] Configurar connection string por variável de ambiente ou secrets locais.
+- [X] Configurar OpenAPI.
 - [ ] Criar endpoint de health check.
 - [ ] Criar primeiro teste automatizado.
-- [ ] Fazer primeiro commit funcional.
+- [X] Fazer primeiro commit funcional.
 
 **Concluída quando:** API inicia, health check responde e a documentação OpenAPI está acessível em desenvolvimento.
 
@@ -572,15 +572,15 @@ Tarefas:
 **Objetivo:** criar uma base confiável para os dados financeiros.
 
 Tarefas:
-- [ ] Criar entidades e enums.
+- [X] Criar entidades e enums.
 - [ ] Configurar relacionamentos e constraints.
 - [ ] Definir precisão decimal dos valores.
 - [ ] Configurar datas e moeda.
-- [ ] Criar `DbContext`.
-- [ ] Criar primeira migration.
-- [ ] Aplicar migration no banco local.
-- [ ] Criar dados de desenvolvimento (seed) sem dados pessoais reais.
-- [ ] Testar criação e leitura de entidades.
+- [X] Criar `DbContext`.
+- [X] Criar primeira migration.
+- [X] Aplicar migration no banco local.
+- [X] Criar dados de desenvolvimento (seed) sem dados pessoais reais.
+- [X] Testar criação e leitura de entidades.
 - [ ] Verificar que um usuário não consegue acessar dados de outro.
 
 **Concluída quando:** estrutura do banco existe e os relacionamentos e restrições são testados.
@@ -590,10 +590,10 @@ Tarefas:
 **Objetivo:** garantir que cada pessoa veja somente os próprios dados.
 
 Tarefas:
-- [ ] Integrar ASP.NET Core Identity.
-- [ ] Implementar cadastro.
-- [ ] Implementar login e logout.
-- [ ] Implementar endpoint do usuário atual.
+- [X] Integrar ASP.NET Core Identity.
+- [X] Implementar cadastro.
+- [X] Implementar login e logout.
+- [X] Implementar endpoint do usuário atual.
 - [ ] Definir estratégia de autenticação para SPA.
 - [ ] Se usar cookies, configurar `HttpOnly`, `Secure`, `SameSite` e proteção contra CSRF conforme o cenário.
 - [ ] Se usar tokens, não guardar tokens sensíveis em `localStorage` sem avaliar os riscos; preferir arquitetura segura com cookies ou BFF quando apropriado.

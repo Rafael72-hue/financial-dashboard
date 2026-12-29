@@ -66,6 +66,11 @@ public sealed class AuthService(AppDbContext db, IPasswordHasher<User> passwordH
             throw new Exception("User not found!");
         }
 
+        if (!user.Active)
+        {
+            throw new Exception("User not active!");
+        }
+
         var passwordResult = passwordHasher.VerifyHashedPassword(
             user,
             user.HashedPassword,
@@ -80,4 +85,6 @@ public sealed class AuthService(AppDbContext db, IPasswordHasher<User> passwordH
         return user;
     }
 
+    public Task<User?> GetUserById(Guid userId, CancellationToken cancellationToken) =>
+        db.Users.FirstOrDefaultAsync(user => user.Id == userId, cancellationToken);
 }

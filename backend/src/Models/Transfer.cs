@@ -2,7 +2,7 @@ namespace backend.Models
 {
     public class Transfer
     {
-        public Guid Id { get; set; }
+        public int Id { get; set; }
         public Guid UserId { get; set; }
         public int SourceAccountId { get; set; }
         public int DestinationAccountId { get; set; }

@@ -4,7 +4,7 @@ namespace backend.Models
 {
     public class Transaction
     {
-        public Guid Id { get; set; }
+        public int Id { get; set; }
         public Guid UserId { get; set; }
         public int AccountId { get; set; }
         public int CategoryId { get; set; }
