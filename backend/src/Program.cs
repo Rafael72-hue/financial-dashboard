@@ -4,7 +4,9 @@ using backend.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using backend.Models;
+using backend.Contracts;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
@@ -16,6 +18,21 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
+builder.Services.Configure<ApiBehaviorOptions>(options =>
+{
+    options.InvalidModelStateResponseFactory = context =>
+    {
+        var errors = context.ModelState
+            .Where(entry => entry.Value?.Errors.Count > 0)
+            .ToDictionary(
+                entry => entry.Key,
+                entry => entry.Value!.Errors.Select(error =>
+                    string.IsNullOrWhiteSpace(error.ErrorMessage) ? "Valor inválido." : error.ErrorMessage).ToArray());
+
+        return new BadRequestObjectResult(new ApiResponse<object>(
+            "A requisição contém dados inválidos.", Errors: errors));
+    };
+});
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("CodespacesDev", policy =>
@@ -56,6 +73,15 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
    options.MapInboundClaims = false;
    options.Events = new JwtBearerEvents
    {
+       OnChallenge = async context =>
+       {
+           context.HandleResponse();
+           context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+           context.Response.ContentType = "application/json";
+           await context.Response.WriteAsJsonAsync(
+               new ApiResponse<object>("Autenticação necessária ou token inválido."),
+               context.HttpContext.RequestAborted);
+       },
        OnTokenValidated = async context =>
        {
            var jti = context.Principal?.FindFirst(JwtRegisteredClaimNames.Jti)?.Value;

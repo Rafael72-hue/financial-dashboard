@@ -15,16 +15,20 @@ public sealed class AuthService(AppDbContext db, IPasswordHasher<User> passwordH
             string.IsNullOrWhiteSpace(request.Email) ||
             string.IsNullOrWhiteSpace(request.Password))
         {
-            throw new Exception("missing information!");
+            throw new ArgumentException("Nome, email e senha são obrigatórios.");
         }
+
+        var email = request.Email.Trim();
+        if (await db.Users.AnyAsync(user => user.Email == email, cancellationToken))
+            throw new InvalidOperationException("Já existe uma conta cadastrada com este email.");
 
         // Create user
 
         var user = new User
         {
             Id = Guid.NewGuid(),
-            Name = request.Name,
-            Email = request.Email,
+            Name = request.Name.Trim(),
+            Email = email,
             CreatedAt = DateTimeOffset.UtcNow,
             Active = true,
             HashedPassword = passwordHasher.HashPassword(new User(), request.Password)
@@ -48,12 +52,12 @@ public sealed class AuthService(AppDbContext db, IPasswordHasher<User> passwordH
         if (string.IsNullOrWhiteSpace(request.Name) &&
             string.IsNullOrWhiteSpace(request.Email))
         {
-            throw new Exception("Name or Email can't be null!");
+            throw new ArgumentException("Informe o nome ou o email para entrar.");
         }
 
         if (string.IsNullOrWhiteSpace(request.Password))
         {
-            throw new Exception("Password can't be null");
+            throw new ArgumentException("Informe a senha para entrar.");
         }
         var user = await db.Users.FirstOrDefaultAsync(u => 
             (!string.IsNullOrWhiteSpace(request.Email) && u.Email == request.Email) ||
@@ -63,12 +67,12 @@ public sealed class AuthService(AppDbContext db, IPasswordHasher<User> passwordH
 
         if (user is null)
         {
-            throw new Exception("User not found!");
+            throw new UnauthorizedAccessException("Nome/email ou senha inválidos.");
         }
 
         if (!user.Active)
         {
-            throw new Exception("User not active!");
+            throw new UnauthorizedAccessException("Esta conta está desativada.");
         }
 
         var passwordResult = passwordHasher.VerifyHashedPassword(
@@ -79,7 +83,7 @@ public sealed class AuthService(AppDbContext db, IPasswordHasher<User> passwordH
 
         if (passwordResult == PasswordVerificationResult.Failed)
         {
-            throw new Exception("Wrong password!");
+            throw new UnauthorizedAccessException("Nome/email ou senha inválidos.");
         }
         
         return user;

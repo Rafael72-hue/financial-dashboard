@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using System.IdentityModel.Tokens.Jwt;
+using backend.Contracts;
 using backend.Contracts.Categories;
 using backend.Interfaces;
 using backend.Models;
@@ -14,12 +15,12 @@ namespace backend.Controllers
     {
         [Authorize]
         [HttpGet]
-        [ProducesResponseType(typeof(List<CategoryResponse>), StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public async Task<ActionResult<List<CategoryResponse>>> GetAll(CancellationToken cancellationToken)
+        [ProducesResponseType(typeof(ApiResponse<List<CategoryResponse>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<ApiResponse<List<CategoryResponse>>>> GetAll(CancellationToken cancellationToken)
         {
             if (!TryGetUserId(out var userId))
-                return Unauthorized();
+            return Unauthorized(new ApiResponse<object>("O token não contém um usuário válido."));
 
             var categoriesByUserId = await categoriesService.GetAllCategoriesByUserAsync(userId, cancellationToken);
 
@@ -32,19 +33,19 @@ namespace backend.Controllers
                     category.Type))
                 .ToList();
 
-            return Ok(response);
+            return Ok(new ApiResponse<List<CategoryResponse>>("Categorias carregadas com sucesso.", response));
         }
 
         [Authorize]
         [HttpPost]
-        [ProducesResponseType(typeof(CategoryResponse), StatusCodes.Status201Created)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public async Task<ActionResult<CategoryResponse>> Create(
+        [ProducesResponseType(typeof(ApiResponse<CategoryResponse>), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<ApiResponse<CategoryResponse>>> Create(
             [FromBody] CreateCategoryRequest request,
             CancellationToken cancellationToken)
         {
             if (!TryGetUserId(out var userId))
-                return Unauthorized();
+                return Unauthorized(new ApiResponse<object>("O token não contém um usuário válido."));
 
             var category = new Category
             {
@@ -64,21 +65,23 @@ namespace backend.Controllers
                 newCategory.Name,
                 newCategory.Type);
 
-            return StatusCode(StatusCodes.Status201Created, response);
+            return StatusCode(StatusCodes.Status201Created,
+                new ApiResponse<CategoryResponse>("Categoria criada com sucesso.", response));
         }
 
         [Authorize]
         [HttpPut("{id:int}")]
-        [ProducesResponseType(typeof(CategoryResponse), StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<CategoryResponse>> Update(
+        [ProducesResponseType(typeof(ApiResponse<CategoryResponse>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<ApiResponse<CategoryResponse>>> Update(
             int id,
             [FromBody] UpdateCategoryRequest request,
             CancellationToken cancellationToken)
         {
             if (!TryGetUserId(out var userId))
-                return Unauthorized();
+                return Unauthorized(new ApiResponse<object>("O token não contém um usuário válido."));
 
             var category = new Category
             {
@@ -91,7 +94,7 @@ namespace backend.Controllers
             var categoryUpdated = await categoriesService.UpdateCategoryAsync(userId, id, category, cancellationToken);
 
             if (categoryUpdated is null)
-                return NotFound();
+                return NotFound(new ApiResponse<object>("A categoria não foi encontrada para este usuário."));
 
             var response = new CategoryResponse(
                 categoryUpdated.Id,
@@ -100,25 +103,25 @@ namespace backend.Controllers
                 categoryUpdated.Name,
                 categoryUpdated.Type);
 
-            return Ok(response);
+            return Ok(new ApiResponse<CategoryResponse>("Categoria atualizada com sucesso.", response));
         }
 
         [Authorize]
         [HttpDelete("{id:int}")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Deactivate(int id, CancellationToken cancellationToken)
         {
             if (!TryGetUserId(out var userId))
-                return Unauthorized();
+                return Unauthorized(new ApiResponse<object>("O token não contém um usuário válido."));
 
             var categoryDeactivated = await categoriesService.DeactivateCategoryAsync(userId, id, cancellationToken);
 
             if (!categoryDeactivated)
-                return NotFound();
+                return NotFound(new ApiResponse<object>("A categoria não foi encontrada para este usuário."));
 
-            return NoContent();
+            return Ok(new ApiResponse<object>("Categoria desativada com sucesso."));
         }
 
         private bool TryGetUserId(out Guid userId)

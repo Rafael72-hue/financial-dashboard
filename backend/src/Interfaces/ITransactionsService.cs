@@ -40,7 +40,7 @@ public interface ITransactionsService
         CancellationToken cancellationToken
     );
 
-    Task<bool> CancelOrDeleteTransactionAsync(
+    Task<bool> DeleteTransactionAsync(
         Guid userId,
         int id,
         CancellationToken cancellationToken
